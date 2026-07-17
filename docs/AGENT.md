@@ -72,19 +72,32 @@ that still executes atlas commands from natural language using the graph itself 
 so navigation and idea-blending work with zero model configured. You get the full
 LLM experience once you point it at a model.
 
-## Using LibreChat as the control surface
+## Using LibreChat with the atlas
 
-The agent's tools are also exposed as an OpenAI-style function spec at
-`GET /api/agent/tools`. To drive the atlas from [LibreChat](https://www.librechat.ai/):
+The built-in **Navigator** panel is the ready-to-use control surface: it already
+speaks to LM Studio, vLLM, Anthropic, and OpenAI through the control server, and
+executes tool calls directly against the live atlas. It's the fastest path and
+needs no extra services.
 
-1. Run LibreChat pointed at your model (LM Studio / vLLM / Anthropic / OpenAI).
-2. Register the atlas tool spec as LibreChat "actions" / a plugin, targeting the
-   control server's `POST /api/agent/tool` endpoint (executes a single tool call).
-3. The atlas listens for tool results over the same store bridge, so LibreChat
-   messages move the universe exactly like the built-in panel.
+[LibreChat](https://www.librechat.ai/) is worth wiring in when you want its
+conversation management, presets, and multi-model routing *around* the atlas. The
+integration points are:
 
-The built-in panel is the fastest path; LibreChat is the option when you want its
-full conversation management, presets, and multi-model routing around the atlas.
+- **The tool contract is public.** `GET /api/agent/tools` returns the exact
+  OpenAI-style function spec the Navigator uses. Register it as LibreChat
+  "actions" so your LibreChat model can emit the same `focus_node`,
+  `find_path`, `develop_idea`, … calls.
+- **Execution happens in the browser.** Atlas tools move the camera and mutate
+  the store, so they must run in the page — the control server is deliberately a
+  stateless model proxy and does not execute tools. To let a LibreChat model
+  drive the universe, forward its tool-call output to the open atlas tab over a
+  browser bridge (a WebSocket from the page to the control server that calls
+  `executeTool`). That bridge is a small, well-defined addition — see
+  [ROADMAP](./ROADMAP.md) (Phase 3, "agent as external control surface").
+
+Until that bridge is added, point LibreChat at your model for open-ended chat and
+use the Navigator panel to actually pilot the atlas — both can target the same
+LM Studio / vLLM / Anthropic / OpenAI backend.
 
 ## Safety & grounding
 

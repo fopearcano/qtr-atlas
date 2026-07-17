@@ -32,6 +32,7 @@ and most of Phase 1.
 ## Phase 3 — Collaborative & generative
 
 - [ ] Multi-user shared universe with presence
+- [ ] Agent as external control surface: a browser bridge (page ↔ control-server WebSocket) so LibreChat or other external agents can execute atlas tools and pilot the universe
 - [ ] Agent-authored expansions reviewed and merged like pull requests
 - [ ] Import pipelines (Wikipedia, Wikidata, arXiv, OpenLibrary) with provenance
 - [ ] Export a "constellation" as an essay, syllabus, or research brief
