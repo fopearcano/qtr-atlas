@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0b0e1a"/>
+      <stop offset="100%" stop-color="#05060d"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <g filter="url(#glow)" stroke-width="1" opacity="0.85">
+    <line x1="32" y1="32" x2="14" y2="18" stroke="#37d0e6"/>
+    <line x1="32" y1="32" x2="50" y2="20" stroke="#f2b134"/>
+    <line x1="32" y1="32" x2="46" y2="46" stroke="#a274ff"/>
+    <line x1="32" y1="32" x2="18" y2="48" stroke="#35d6a4"/>
+    <line x1="14" y1="18" x2="50" y2="20" stroke="#ffffff" opacity="0.25"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="32" cy="32" r="4.4" fill="#8ef2ff"/>
+    <circle cx="14" cy="18" r="2.6" fill="#37d0e6"/>
+    <circle cx="50" cy="20" r="3" fill="#ffd782"/>
+    <circle cx="46" cy="46" r="2.4" fill="#c9b0ff"/>
+    <circle cx="18" cy="48" r="2.2" fill="#8ff0d4"/>
+  </g>
+</svg>
